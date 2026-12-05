@@ -1,0 +1,105 @@
+/* icon-only social links with a hairline hover + CSS tooltip */
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 1.4vw, 1.1rem);
+}
+
+.social__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition:
+    color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+
+.social__icon {
+  width: var(--icon, 17px);
+  height: var(--icon, 17px);
+}
+
+.social--sm {
+  --icon: 14px;
+}
+
+.social--lg {
+  --icon: 22px;
+}
+
+.social__link:hover,
+.social__link:focus-visible {
+  color: var(--bronze-lit);
+  transform: translateY(-2px);
+}
+
+/* ---- chrome variants ---- */
+
+.social--bordered .social__link {
+  width: calc(var(--icon, 17px) + 22px);
+  height: calc(var(--icon, 17px) + 22px);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.social--bordered .social__link:hover {
+  border-color: var(--bronze-dim);
+  background: var(--glass-lit);
+}
+
+/* ---- tooltip ---- */
+
+.social--tip .social__link::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 0.4em 0.7em;
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 400;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ivory);
+  background: var(--espresso);
+  border: 1px solid var(--line);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+
+.social--tip .social__link::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--espresso);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-1) var(--ease);
+}
+
+.social--tip .social__link:hover::after,
+.social--tip .social__link:hover::before,
+.social--tip .social__link:focus-visible::after,
+.social--tip .social__link:focus-visible::before {
+  opacity: 1;
+}
+
+.social--tip .social__link:hover::after,
+.social--tip .social__link:focus-visible::after {
+  transform: translate(-50%, 0);
+}

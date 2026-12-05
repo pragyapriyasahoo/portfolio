@@ -1,0 +1,170 @@
+/* ============================================================
+   PATENT PUBLICATION — a struck metal and glass plaque
+   ============================================================ */
+
+.patent {
+  position: relative;
+  overflow: clip;
+}
+
+.patent__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: min(72vw, 760px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(71, 44, 26, 0.46),
+    transparent 68%
+  );
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.patent__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 8vh, 5rem);
+}
+
+.patent__head {
+  align-self: flex-start;
+  max-width: 40ch;
+}
+
+.patent__stage {
+  display: grid;
+  place-items: center;
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+}
+
+/* ---- the plaque ---- */
+
+.plaque {
+  position: relative;
+  width: min(100%, 620px);
+  padding: clamp(1.6rem, 4vw, 3.2rem);
+  border: 1px solid var(--bronze-dim);
+  border-radius: 2px;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 70px 130px -55px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(232, 216, 200, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* a second, offset face: the plaque has physical thickness */
+.plaque::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateZ(-14px);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--espresso), var(--bg-deep));
+}
+
+.plaque__face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.4vh, 0.9rem);
+  text-align: center;
+}
+
+/* engraved lettering: light catches the top edge, shadow pools beneath */
+.plaque__eyebrow {
+  color: var(--bronze-lit);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.plaque__name {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 6.4vw, 4.2rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f3e7d8;
+  text-shadow:
+    0 1px 0 rgba(255, 246, 234, 0.28),
+    0 -1px 0 rgba(0, 0, 0, 0.7),
+    0 16px 34px rgba(0, 0, 0, 0.6);
+}
+
+.plaque__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--sans);
+  font-size: clamp(0.72rem, 1.5vw, 0.9rem);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.plaque__rule {
+  width: 42%;
+  height: 1px;
+  margin: clamp(0.4rem, 1.4vh, 0.9rem) auto 0;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--bronze),
+    transparent
+  );
+}
+
+.plaque__number {
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+  font-weight: 300;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bronze-lit);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* ---- corner rivets ---- */
+
+.plaque__rivet {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 36% 32%,
+    #f0e2cf,
+    var(--bronze) 66%,
+    rgba(0, 0, 0, 0.6)
+  );
+}
+
+.plaque__rivet--tl {
+  top: 12px;
+  left: 12px;
+}
+
+.plaque__rivet--tr {
+  top: 12px;
+  right: 12px;
+}
+
+.plaque__rivet--bl {
+  bottom: 12px;
+  left: 12px;
+}
+
+.plaque__rivet--br {
+  bottom: 12px;
+  right: 12px;
+}

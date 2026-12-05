@@ -1,0 +1,221 @@
+/* ============================================================
+   ABOUT — the quiet room. Negative space is the design.
+   ============================================================ */
+
+.about {
+  position: relative;
+  overflow: clip;
+}
+
+.about__stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  perspective: 1200px;
+  perspective-origin: 62% 50%;
+  pointer-events: none;
+}
+
+/* ---- abstract floating sculpture ---- */
+
+.about__sculpture {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  width: min(46vw, 520px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  transform-style: preserve-3d;
+}
+
+.about__plane {
+  position: absolute;
+  display: block;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    150deg,
+    rgba(232, 216, 200, 0.05),
+    transparent 60%
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.about__plane--1 {
+  inset: 4%;
+  transform: rotateX(64deg) rotateZ(14deg);
+  animation: sculpture-a 16s var(--ease-inout) infinite;
+}
+
+.about__plane--2 {
+  inset: 18%;
+  transform: rotateX(64deg) rotateZ(-22deg);
+  border-color: var(--bronze-dim);
+  animation: sculpture-b 21s var(--ease-inout) infinite;
+}
+
+.about__plane--3 {
+  inset: 30%;
+  transform: rotateY(58deg) rotateX(18deg);
+  animation: sculpture-a 19s var(--ease-inout) infinite reverse;
+}
+
+.about__plane--4 {
+  inset: 42%;
+  transform: rotateY(58deg) rotateX(-14deg);
+  border-color: var(--bronze-dim);
+  animation: sculpture-b 24s var(--ease-inout) infinite reverse;
+}
+
+@keyframes sculpture-a {
+  0%,
+  100% {
+    transform: rotateX(64deg) rotateZ(14deg);
+  }
+  50% {
+    transform: rotateX(58deg) rotateZ(26deg);
+  }
+}
+
+@keyframes sculpture-b {
+  0%,
+  100% {
+    transform: rotateX(64deg) rotateZ(-22deg);
+  }
+  50% {
+    transform: rotateX(70deg) rotateZ(-8deg);
+  }
+}
+
+.about__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 40% 36%,
+    rgba(240, 220, 196, 0.72),
+    rgba(154, 122, 82, 0.34) 62%,
+    transparent 74%
+  );
+  filter: blur(2px);
+  animation: breathe 8s var(--ease-inout) infinite;
+}
+
+/* ---- composition ---- */
+
+.about__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 10vh, 7rem);
+}
+
+.about__heading {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--serif);
+  font-size: var(--t-xxl);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.about__heading-line {
+  display: block;
+}
+
+.about__heading-line--in {
+  padding-left: clamp(1.5rem, 7vw, 6rem);
+  color: var(--muted);
+}
+
+.about__lower {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--col-gap);
+  align-items: start;
+}
+
+.about__body {
+  grid-column: 1 / span 5;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- education record ---- */
+
+.record {
+  grid-column: 8 / -1;
+  display: flex;
+  flex-direction: column;
+}
+
+.record__head {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.record__row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.record__row dd {
+  font-family: var(--sans);
+  font-size: var(--t-sm);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--ivory);
+}
+
+/* ============================================================
+   responsive
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .about__sculpture {
+    right: -14%;
+    width: min(70vw, 380px);
+    opacity: 0.7;
+  }
+
+  .about__lower {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+  }
+
+  .about__body,
+  .record {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .about__heading-line--in {
+    padding-left: 1.1rem;
+  }
+
+  .record__row {
+    grid-template-columns: 6.4rem 1fr;
+    gap: 0.7rem;
+  }
+
+  .record__row dd {
+    font-size: var(--t-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__plane,
+  .about__core {
+    animation: none;
+  }
+}

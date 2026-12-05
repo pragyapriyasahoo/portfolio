@@ -1,0 +1,145 @@
+/* shared decorative bodies — atmosphere only, never information */
+
+.floaters {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floaters > * {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- motes ---- */
+
+.motes {
+  overflow: hidden;
+}
+
+.mote {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: var(--ivory);
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+.mote--bronze {
+  background: var(--bronze-lit);
+}
+
+/* ---- orbital rings ---- */
+
+.rings {
+  transform-style: preserve-3d;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  aspect-ratio: 1 / var(--flat, 0.4);
+  /* centre itself on the same channel as .drift so the two compose */
+  --cx: 50%;
+  --cy: 50%;
+  transform-style: preserve-3d;
+}
+
+.ring__tilt {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.ring__orbit {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+/* second, tighter orbit to read as a system rather than one hoop */
+.ring__orbit::after {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border: 1px solid var(--bronze-dim);
+  border-radius: 50%;
+}
+
+.ring__spin {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  animation: spin-slow var(--spin-dur, 40s) linear infinite;
+}
+
+.ring__sat {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--bronze-lit);
+  box-shadow: 0 0 10px rgba(201, 168, 120, 0.55);
+}
+
+/* ---- neural mesh ---- */
+
+.mesh__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mesh__wires line {
+  stroke: var(--bronze-dim);
+  stroke-width: 1;
+}
+
+.mesh__node {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: var(--bronze-lit);
+  box-shadow: 0 0 12px rgba(201, 168, 120, 0.4);
+}
+
+/* ---- metal fragments ---- */
+
+.frag {
+  position: absolute;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+/* ---- glass panes ---- */
+
+.shard {
+  position: absolute;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .frag,
+  .shard,
+  .mote,
+  .ring__spin {
+    animation: none !important;
+    transform: none !important;
+  }
+}

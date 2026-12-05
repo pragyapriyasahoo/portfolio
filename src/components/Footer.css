@@ -1,0 +1,129 @@
+/* ============================================================
+   FOOTER — the colophon
+   ============================================================ */
+
+.foot {
+  position: relative;
+  padding-block: clamp(2.4rem, 6vh, 4rem) 1.8rem;
+  background: linear-gradient(to bottom, transparent, rgba(5, 3, 3, 0.85));
+}
+
+.foot__rule {
+  position: absolute;
+  inset: 0 var(--gut) auto;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--line-strong) 18%,
+    var(--line-strong) 82%,
+    transparent
+  );
+}
+
+.foot__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: clamp(1.6rem, 4vw, 3rem);
+  padding-block: clamp(1.6rem, 4vh, 2.6rem);
+}
+
+.foot__id {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.foot__name {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.foot__role {
+  max-width: 24ch;
+  line-height: 1.7;
+  color: var(--muted-2);
+}
+
+.foot__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.9rem, 2.2vw, 2.2rem);
+}
+
+.foot__link {
+  position: relative;
+  padding-block: 0.3rem;
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 400;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color var(--dur-1) var(--ease);
+}
+
+.foot__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--bronze-lit);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-1) var(--ease);
+}
+
+.foot__link:hover,
+.foot__link:focus-visible {
+  color: var(--ivory);
+}
+
+.foot__link:hover::after,
+.foot__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.foot__base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.foot__copy {
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  font-weight: 300;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.foot__top {
+  color: var(--muted-2);
+  transition: color var(--dur-1) var(--ease);
+}
+
+.foot__top:hover {
+  color: var(--bronze-lit);
+}
+
+@media (max-width: 640px) {
+  .foot__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

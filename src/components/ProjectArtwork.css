@@ -1,0 +1,609 @@
+/* ============================================================
+   PROJECT EXHIBITS — abstract 3D artefacts, one per project
+   ============================================================ */
+
+.artwork {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(
+      120% 90% at 50% 12%,
+      rgba(75, 28, 36, 0.34),
+      transparent 62%
+    ),
+    linear-gradient(168deg, var(--espresso-2), var(--bg-lift) 68%, var(--bg-deep));
+  box-shadow:
+    0 70px 130px -60px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(232, 216, 200, 0.05);
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.artwork__stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  perspective-origin: 50% 46%;
+  transform-style: preserve-3d;
+}
+
+.exhibit {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* soft pool of light under every exhibit, so objects sit on something */
+.artwork__floor {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 6%;
+  height: 24%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(154, 122, 82, 0.16),
+    transparent 72%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+/* engraved corner ticks — exhibition labelling */
+.artwork__frame {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--bronze-dim), var(--bronze-dim)) 0 0 / 14px 1px no-repeat,
+    linear-gradient(var(--bronze-dim), var(--bronze-dim)) 0 0 / 1px 14px no-repeat,
+    linear-gradient(var(--bronze-dim), var(--bronze-dim)) 100% 0 / 14px 1px no-repeat,
+    linear-gradient(var(--bronze-dim), var(--bronze-dim)) 100% 0 / 1px 14px no-repeat,
+    linear-gradient(var(--bronze-dim), var(--bronze-dim)) 0 100% / 14px 1px no-repeat,
+    linear-gradient(var(--bronze-dim), var(--bronze-dim)) 0 100% / 1px 14px no-repeat,
+    linear-gradient(var(--bronze-dim), var(--bronze-dim)) 100% 100% / 14px 1px no-repeat,
+    linear-gradient(var(--bronze-dim), var(--bronze-dim)) 100% 100% / 1px 14px no-repeat;
+  opacity: 0.6;
+}
+
+/* ============================================================
+   01 · VOKA
+   ============================================================ */
+
+.exhibit--voka {
+  --tone: var(--burgundy-lit);
+}
+
+.voka__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(109, 42, 52, 0.42),
+    transparent 68%
+  );
+  filter: blur(20px);
+}
+
+.voka__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: translateZ(90px);
+  display: grid;
+  place-items: center;
+}
+
+.voka__shell {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--bronze-dim);
+  border-radius: 50%;
+}
+
+.voka__shell--1 {
+  animation: voka-pulse 5.5s var(--ease-inout) infinite;
+}
+
+.voka__shell--2 {
+  inset: 16%;
+  border-color: rgba(232, 216, 200, 0.22);
+  animation: voka-pulse 7.5s var(--ease-inout) infinite 0.6s;
+}
+
+.voka__shell--3 {
+  inset: 34%;
+  border-color: var(--bronze);
+  animation: voka-pulse 4.2s var(--ease-inout) infinite 1.2s;
+}
+
+@keyframes voka-pulse {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+.voka__pulse {
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 40% 35%, #f0dcc4, var(--bronze) 68%);
+  box-shadow: 0 0 26px rgba(201, 168, 120, 0.5);
+  animation: voka-core 3.4s var(--ease-inout) infinite;
+}
+
+@keyframes voka-core {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.voka__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.voka__wires line {
+  stroke: rgba(154, 122, 82, 0.42);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  animation: wire-flow 6s linear infinite;
+}
+
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -70;
+  }
+}
+
+/* remembered dialogue fragments */
+.voka__frag {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  background: rgba(23, 16, 14, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transform-origin: center;
+}
+
+.voka__frag--persona {
+  border-color: rgba(154, 122, 82, 0.4);
+  background: rgba(53, 19, 26, 0.62);
+}
+
+.voka__frag-line {
+  display: block;
+  height: 2px;
+  background: rgba(232, 216, 200, 0.3);
+}
+
+.voka__frag-line:last-child {
+  width: 58%;
+  background: rgba(232, 216, 200, 0.16);
+}
+
+.voka__frag--persona .voka__frag-line {
+  background: rgba(201, 168, 120, 0.5);
+}
+
+/* ============================================================
+   02 · NYAY AI
+   ============================================================ */
+
+.nyay__ground {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 12%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--bronze-dim),
+    transparent
+  );
+}
+
+.nyay__sheet {
+  position: absolute;
+  width: 40%;
+  height: 56%;
+  padding: 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transform-style: preserve-3d;
+}
+
+.nyay__sheet-head {
+  display: block;
+  width: 46%;
+  height: 3px;
+  margin-bottom: 4px;
+  background: var(--bronze);
+}
+
+.nyay__sheet-line {
+  display: block;
+  height: 1px;
+  background: rgba(232, 216, 200, 0.22);
+}
+
+.nyay__sheet-clause {
+  display: block;
+  width: 30%;
+  height: 1px;
+  margin-top: auto;
+  background: rgba(109, 42, 52, 0.9);
+}
+
+.nyay__vectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nyay__vectors line {
+  stroke: rgba(154, 122, 82, 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+  animation: wire-flow 5s linear infinite;
+}
+
+.nyay__origin {
+  fill: var(--bronze-lit);
+  stroke: none;
+}
+
+.nyay__scripts {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(60px);
+}
+
+.nyay__script {
+  position: absolute;
+  font-size: clamp(0.6rem, 1.05vw, 0.86rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+.nyay__script:nth-child(1) {
+  left: 8%;
+  top: 22%;
+}
+
+.nyay__script:nth-child(2) {
+  left: 30%;
+  top: 58%;
+}
+
+.nyay__script:nth-child(3) {
+  right: 9%;
+  top: 16%;
+  font-style: italic;
+  font-family: var(--serif);
+  font-size: clamp(0.7rem, 1.3vw, 1rem);
+}
+
+.nyay__script:nth-child(4) {
+  right: 14%;
+  bottom: 22%;
+  font-style: italic;
+  font-family: var(--serif);
+  font-size: clamp(0.7rem, 1.3vw, 1rem);
+}
+
+.nyay__mark {
+  position: absolute;
+  display: block;
+  height: 1px;
+  background: linear-gradient(to right, var(--bronze), transparent);
+  animation: mark-scan 7s var(--ease-inout) infinite;
+}
+
+@keyframes mark-scan {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateX(-6px) translateZ(20px);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateX(6px) translateZ(20px);
+  }
+}
+
+/* ============================================================
+   03 · VOXLENS
+   ============================================================ */
+
+.voxlens__aura {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 66%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(71, 44, 26, 0.5),
+    transparent 70%
+  );
+  filter: blur(22px);
+}
+
+.voxlens__glasses {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 62%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2%;
+  /* .drift owns `translate`, so centring moves onto the same channel */
+  --cx: 50%;
+  --cy: 50%;
+  transform: rotateX(9deg) rotateY(-13deg);
+  transform-style: preserve-3d;
+  animation: lens-hover 10s var(--ease-inout) infinite;
+}
+
+@keyframes lens-hover {
+  0%,
+  100% {
+    margin-top: 0;
+    transform: rotateX(9deg) rotateY(-13deg);
+  }
+  50% {
+    margin-top: -12px;
+    transform: rotateX(6deg) rotateY(-9deg);
+  }
+}
+
+.voxlens__lens {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 1.32 / 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(201, 168, 120, 0.55);
+  border-radius: 46% 46% 52% 52% / 54% 54% 46% 46%;
+  background: linear-gradient(
+    150deg,
+    rgba(232, 216, 200, 0.12),
+    rgba(71, 44, 26, 0.2) 52%,
+    rgba(232, 216, 200, 0.06)
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-shadow:
+    inset 0 0 22px rgba(201, 168, 120, 0.16),
+    0 22px 40px -26px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.voxlens__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    80% 80% at 30% 22%,
+    rgba(255, 246, 234, 0.14),
+    transparent 58%
+  );
+}
+
+.voxlens__spec {
+  position: absolute;
+  top: 12%;
+  left: 14%;
+  width: 34%;
+  height: 12%;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 250, 242, 0.5),
+    transparent
+  );
+  filter: blur(3px);
+  transform: rotate(-16deg);
+}
+
+/* the speech signal crossing the lens */
+.voxlens__wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 72%;
+  height: 42%;
+  transform: translateZ(12px);
+}
+
+.voxlens__wave i {
+  flex: 1;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(154, 122, 82, 0.15),
+    var(--bronze-lit)
+  );
+  transform: scaleY(0.12);
+  animation: wave 2.1s var(--ease-inout) infinite;
+  animation-delay: var(--delay, 0s);
+  transform-origin: center;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.12);
+  }
+  50% {
+    transform: scaleY(var(--peak, 0.6));
+  }
+}
+
+.voxlens__wave--soft i {
+  animation-duration: 3.1s;
+  opacity: 0.5;
+  background: linear-gradient(
+    to top,
+    rgba(109, 42, 52, 0.2),
+    rgba(232, 216, 200, 0.7)
+  );
+}
+
+.voxlens__bridge {
+  width: 7%;
+  height: 1px;
+  background: rgba(201, 168, 120, 0.55);
+  translate: 0 -6px;
+  transform: translateZ(-4px);
+}
+
+.voxlens__temple {
+  position: absolute;
+  top: 46%;
+  width: 26%;
+  height: 1px;
+  background: linear-gradient(to right, rgba(201, 168, 120, 0.5), transparent);
+  transform-origin: left center;
+  transform: translateZ(-10px);
+}
+
+.voxlens__temple--l {
+  left: -24%;
+  rotate: -14deg;
+}
+
+.voxlens__temple--r {
+  right: -24%;
+  rotate: 194deg;
+}
+
+/* speech arriving, caption leaving */
+.voxlens__inflow {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--bronze));
+  transform: translateZ(-40px);
+  animation: inflow 6.5s var(--ease-inout) infinite;
+}
+
+@keyframes inflow {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateX(0) translateZ(-40px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateX(120%) translateZ(-40px);
+  }
+}
+
+.voxlens__caption {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 56%;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  translate: -50% 0;
+  transform: translateZ(150px);
+}
+
+.voxlens__caption i {
+  display: block;
+  height: 2px;
+  background: rgba(232, 216, 200, 0.5);
+  animation: caption-in 4.2s var(--ease-inout) infinite;
+}
+
+@keyframes caption-in {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  45%,
+  60% {
+    opacity: 0.95;
+  }
+}
+
+/* ============================================================
+   responsive
+   ============================================================ */
+
+@media (max-width: 700px) {
+  .artwork {
+    aspect-ratio: 1 / 1;
+  }
+
+  .voka__frag {
+    transform: scale(0.86);
+  }
+
+  .voxlens__glasses {
+    width: 78%;
+  }
+
+  .nyay__sheet {
+    width: 46%;
+    height: 52%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voka__shell,
+  .voka__pulse,
+  .voka__wires line,
+  .nyay__vectors line,
+  .nyay__mark,
+  .voxlens__glasses,
+  .voxlens__wave i,
+  .voxlens__inflow,
+  .voxlens__caption i {
+    animation: none !important;
+  }
+}

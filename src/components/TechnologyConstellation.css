@@ -1,0 +1,235 @@
+/* ============================================================
+   TECHNOLOGY / TOOLS — an intelligent ecosystem in orbit
+   ============================================================ */
+
+.tech {
+  position: relative;
+  overflow: clip;
+}
+
+.tech__head {
+  margin-bottom: clamp(1.5rem, 4vh, 3rem);
+}
+
+.tech__stage {
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  padding-block: clamp(1rem, 3vh, 2.5rem);
+}
+
+.tech__world {
+  position: relative;
+  width: min(100%, 1000px);
+  aspect-ratio: 1 / 0.86;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+}
+
+/* extremely faint outer orbit so the field has an edge */
+.tech__orbit-drift {
+  position: absolute;
+  inset: 3%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  opacity: 0.5;
+}
+
+.tech__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);
+}
+
+.tech__wires line {
+  stroke: rgba(154, 122, 82, 0.3);
+  stroke-width: 1;
+}
+
+/* ---- centre ---- */
+
+.tech__core-anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: clamp(130px, 17vw, 200px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: translateZ(90px);
+}
+
+.tech__core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.tech__core-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--bronze-dim);
+  border-radius: 50%;
+  animation: core-ring 9s var(--ease-inout) infinite;
+}
+
+.tech__core-ring--b {
+  inset: 20%;
+  border-color: rgba(232, 216, 200, 0.18);
+  animation-duration: 6.5s;
+  animation-direction: reverse;
+}
+
+@keyframes core-ring {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+.tech__core-label {
+  position: relative;
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.1vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  text-shadow: 0 0 30px rgba(201, 168, 120, 0.3);
+}
+
+/* ---- nodes ----
+   the outer element owns position + Z, the inner one takes the reveal */
+
+.tech__node {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  transform: translateZ(var(--dz, 0px));
+}
+
+.tech__node-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.32em 0.7em;
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: clamp(0.6rem, 0.95vw, 0.78rem);
+  font-weight: 400;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: rgba(9, 7, 7, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.tech__node-inner:hover {
+  color: var(--ivory);
+  border-color: var(--bronze-dim);
+}
+
+.tech__node-dot {
+  flex: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--bronze);
+  box-shadow: 0 0 8px rgba(201, 168, 120, 0.6);
+}
+
+/* mobile connective tissue, replaces the wires */
+.tech__rail {
+  display: none;
+}
+
+/* ============================================================
+   responsive — two flanking columns, always readable
+   ============================================================ */
+
+@media (max-width: 700px) {
+  .tech__world {
+    width: 100%;
+    aspect-ratio: 1 / 1.08;
+  }
+
+  .tech__wires,
+  .tech__orbit-drift {
+    display: none;
+  }
+
+  .tech__rail {
+    display: block;
+    position: absolute;
+    top: 6%;
+    bottom: 6%;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--bronze-dim) 18%,
+      var(--bronze-dim) 82%,
+      transparent
+    );
+    transform: translateZ(-40px);
+  }
+
+  .tech__rail--l {
+    left: 26%;
+  }
+
+  .tech__rail--r {
+    right: 26%;
+  }
+
+  .tech__core-anchor {
+    width: 104px;
+  }
+
+  .tech__core-label {
+    font-size: 0.86rem;
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+  }
+
+  /* two flanking columns, distributed by --slot so long labels never collide */
+  .tech__node {
+    translate: 0 -50%;
+    transform: none;
+  }
+
+  .tech__node[data-side='left'] {
+    left: 0;
+    top: calc(3% + (var(--slot) / 7) * 94%);
+  }
+
+  .tech__node[data-side='right'] {
+    left: auto;
+    right: 0;
+    top: calc(3% + (var(--slot) / 7) * 94%);
+  }
+
+  .tech__node-inner {
+    max-width: 33vw;
+    white-space: normal;
+    text-align: left;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 0.3em 0.5em;
+  }
+}

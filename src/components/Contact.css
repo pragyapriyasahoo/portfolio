@@ -1,0 +1,175 @@
+/* ============================================================
+   CONTACT — the final plate, cropped like a magazine spread
+   ============================================================ */
+
+.contact {
+  position: relative;
+  overflow: clip;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
+
+/* ---- monochrome plate ---- */
+
+.contact__left {
+  grid-column: 1 / span 5;
+}
+
+.contact__plate {
+  position: relative;
+  transform: translateZ(60px);
+}
+
+.contact__plate-inner {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 80px 140px -60px rgba(0, 0, 0, 0.95),
+    0 0 100px -40px rgba(75, 28, 36, 0.44);
+}
+
+.contact__plate-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* editorial crop: off-centre framing, never a centred thumbnail */
+  object-position: 58% 28%;
+  filter: grayscale(1) contrast(1.1) brightness(0.82);
+}
+
+/* ties the monochrome plate back to the warm palette */
+.contact__plate-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(9, 7, 7, 0.96) 3%, rgba(9, 7, 7, 0) 32%),
+    linear-gradient(
+      140deg,
+      rgba(201, 168, 120, 0.18),
+      rgba(53, 19, 26, 0.34) 60%,
+      transparent
+    );
+  mix-blend-mode: multiply;
+}
+
+.contact__plate-wash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    90% 70% at 30% 20%,
+    rgba(240, 220, 196, 0.16),
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+}
+
+/* hairline inner frame, like a printed keyline */
+.contact__plate-edge {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+/* ---- copy ---- */
+
+.contact__right {
+  grid-column: 7 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.4vh, 1.8rem);
+}
+
+.contact__eyebrow {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact__heading {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--serif);
+  font-size: var(--t-xxl);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.contact__heading-line {
+  display: block;
+}
+
+.contact__heading-line--in {
+  padding-left: clamp(1rem, 4.5vw, 4rem);
+  color: transparent;
+  background: linear-gradient(
+    100deg,
+    var(--ivory) 10%,
+    var(--bronze-lit) 58%,
+    var(--ivory) 96%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.contact__script {
+  font-size: clamp(1.2rem, 2.4vw, 2rem);
+  align-self: flex-start;
+  transform: rotate(-1.5deg);
+}
+
+.contact__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  margin-top: 0.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ============================================================
+   responsive
+   ============================================================ */
+
+@media (max-width: 980px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+  }
+
+  .contact__left,
+  .contact__right {
+    grid-column: 1;
+  }
+
+  .contact__left {
+    max-width: 460px;
+  }
+
+  .contact__plate {
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact__heading-line--in {
+    padding-left: 0.7rem;
+  }
+
+  .contact__actions {
+    gap: 1.2rem;
+  }
+}

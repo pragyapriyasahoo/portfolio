@@ -1,0 +1,498 @@
+/* ============================================================
+   PRAGYA PRIYA SAHOO — editorial design system
+   Dark cinematic luxury magazine, rendered in 3D
+   ============================================================ */
+
+/* ============================================================
+   Fonts — self-hosted and bundled by Vite, so the typography
+   never depends on a third-party CDN being reachable.
+   Only the weights actually used are imported (see main.jsx).
+   ============================================================ */
+
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/500.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/400-italic.css';
+@import '@fontsource/jost/300.css';
+@import '@fontsource/jost/400.css';
+@import '@fontsource/pinyon-script/400.css';
+
+:root {
+  /* ---- surface / palette ---- */
+  --bg: #090707;
+  --bg-deep: #050303;
+  --bg-lift: #0e0a09;
+  --espresso: #17100e;
+  --espresso-2: #201612;
+  --burgundy: #4b1c24;
+  --burgundy-lit: #6d2a34;
+  --wine: #35131a;
+
+  /* ---- type colour ---- */
+  --ivory: #e8d8c8;
+  --ivory-soft: rgba(232, 216, 200, 0.87);
+  --muted: rgba(232, 216, 200, 0.7);
+  --muted-2: rgba(232, 216, 200, 0.5);
+  --faint: rgba(232, 216, 200, 0.22);
+
+  /* ---- metallic accents ---- */
+  --bronze: #9a7a52;
+  --bronze-lit: #c9a878;
+  --bronze-dim: rgba(154, 122, 82, 0.34);
+
+  /* ---- hairlines ---- */
+  --line: rgba(232, 216, 200, 0.2);
+  --line-strong: rgba(232, 216, 200, 0.36);
+
+  /* ---- glass ---- */
+  --glass: rgba(232, 216, 200, 0.035);
+  --glass-lit: rgba(232, 216, 200, 0.07);
+  --blur: 14px;
+
+  /* ---- typography ---- */
+  --serif: 'Playfair Display', 'Didot', 'Bodoni MT', Georgia, serif;
+  --sans: 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
+  --script: 'Pinyon Script', 'Snell Roundhand', cursive;
+
+  /* type scale — fluid, clamped against the narrow editorial grid */
+  /* sized so the longest line, "PRIYA SAHOO", always fits on one line */
+  --t-mega: clamp(2.6rem, 9.6vw, 9rem);
+  --t-xxl: clamp(2.5rem, 7.4vw, 6.2rem);
+  --t-xl: clamp(1.9rem, 4.4vw, 3.5rem);
+  --t-lg: clamp(1.45rem, 2.6vw, 2.1rem);
+  --t-md: clamp(1.05rem, 1.35vw, 1.28rem);
+  --t-sm: 0.8125rem;
+  --t-xs: 0.6875rem;
+  --t-micro: 0.5625rem;
+
+  --track-wide: 0.26em;
+  --track-mid: 0.16em;
+  --track-tight: 0.04em;
+
+  /* ---- space / grid ---- */
+  --gut: clamp(1.25rem, 5.2vw, 4.5rem);
+  --maxw: 1440px;
+  --measure: 62ch;
+  --col-gap: clamp(1rem, 2.4vw, 2.4rem);
+  --section-pad: clamp(5.5rem, 13vh, 11rem);
+  --nav-h: 74px;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 0.35s;
+  --dur-2: 0.7s;
+  --dur-3: 1.25s;
+
+  /* ---- pointer vars, written once per frame by src/lib/pointer.js ---- */
+  --px: 0;
+  --py: 0;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   reset
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: var(--t-md);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* the whole piece is a fixed-width editorial page: never scroll sideways */
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--bronze-lit);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--burgundy-lit);
+  color: var(--ivory);
+}
+
+/* ============================================================
+   editorial primitives
+   ============================================================ */
+
+.shell {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+
+/* section rhythm + scroll target offset for the fixed navbar */
+.scene {
+  position: relative;
+  padding-block: var(--section-pad);
+  scroll-margin-top: var(--nav-h);
+  isolation: isolate;
+}
+
+/* thin vertical column rules — the editorial grid made visible */
+.scene--ruled::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--gut);
+  z-index: -1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / 6)
+  );
+  opacity: 0.5;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+.rule {
+  height: 1px;
+  border: 0;
+  background: var(--line);
+}
+
+/* ---- tiny uppercase editorial label ---- */
+.label {
+  font-family: var(--sans);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label--bronze {
+  color: var(--bronze);
+}
+
+.label--index {
+  font-variant-numeric: tabular-nums;
+  color: var(--bronze);
+}
+
+/* ---- section heading block ---- */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.heading__title {
+  font-family: var(--serif);
+  font-size: var(--t-xxl);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.heading__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.heading__meta::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--line), transparent);
+}
+
+/* ---- body copy ---- */
+.prose {
+  max-width: var(--measure);
+  font-size: var(--t-md);
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.prose strong {
+  font-weight: 400;
+  color: var(--ivory);
+}
+
+/* ---- script annotation, decorative only ---- */
+.script {
+  font-family: var(--script);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--bronze-lit);
+  line-height: 1;
+}
+
+/* ---- hairline hairline divider that grows ---- */
+.grow-rule {
+  transform-origin: left center;
+  background: linear-gradient(to right, var(--line-strong), var(--line), transparent);
+}
+
+/* ============================================================
+   3D helpers
+   ============================================================ */
+
+.stage {
+  position: relative;
+  perspective: 1500px;
+  perspective-origin: 50% 45%;
+}
+
+.world {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Pointer-driven depth.
+   Reads the --px/--py written by src/lib/pointer.js. This deliberately uses the
+   standalone `translate` property (not `transform`) so it composes with any
+   inline `transform` on the same element — including framer-motion's.
+   `--cx/--cy` let a body centre itself on the same channel. */
+.drift {
+  translate: calc(var(--px, 0) * var(--dx, 14px) - var(--cx, 0%))
+    calc(var(--py, 0) * var(--dy, 10px) - var(--cy, 0%));
+  will-change: translate;
+}
+
+/* Autonomous float rides the same `translate` channel, so a body can hold
+   orientation + Z on `transform` AND drift + float on `translate`. */
+@keyframes float-drift {
+  0%,
+  100% {
+    translate: calc(var(--px, 0) * var(--dx, 14px) - var(--cx, 0%))
+      calc(var(--py, 0) * var(--dy, 10px) - var(--cy, 0%));
+  }
+  50% {
+    translate: calc(var(--px, 0) * var(--dx, 14px) - var(--cx, 0%))
+      calc(
+        var(--py, 0) * var(--dy, 10px) - var(--cy, 0%) + var(--float-y, -14px)
+      );
+  }
+}
+
+.float {
+  animation: float-drift var(--float-dur, 9s) var(--ease-inout) infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin-slow var(--spin-dur, 40s) linear infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: var(--o-lo, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    opacity: var(--o-hi, 0.85);
+    transform: scale(1.06);
+  }
+}
+
+.breathe {
+  animation: breathe var(--breathe-dur, 6s) var(--ease-inout) infinite;
+}
+
+/* drifting atmospheric particle */
+@keyframes mote {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--mote-o, 0.5);
+  }
+  88% {
+    opacity: var(--mote-o, 0.5);
+  }
+  100% {
+    transform: translate3d(var(--mote-x, 14px), var(--mote-y, -120px), 0);
+    opacity: 0;
+  }
+}
+
+.mote {
+  animation: mote var(--mote-dur, 16s) linear infinite;
+  animation-delay: var(--mote-delay, 0s);
+}
+
+/* metallic surface: brushed bronze / champagne sheen */
+.metal {
+  background:
+    linear-gradient(
+      118deg,
+      rgba(154, 122, 82, 0.05) 0%,
+      rgba(232, 216, 200, 0.16) 22%,
+      rgba(154, 122, 82, 0.06) 38%,
+      rgba(232, 216, 200, 0.1) 56%,
+      rgba(71, 44, 26, 0.22) 78%,
+      rgba(154, 122, 82, 0.1) 100%
+    ),
+    linear-gradient(160deg, var(--espresso-2), var(--bg-lift));
+}
+
+/* translucent exhibition surface */
+.glass {
+  background: linear-gradient(150deg, var(--glass-lit), transparent 58%);
+  backdrop-filter: blur(var(--blur)) saturate(112%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(112%);
+  border: 1px solid var(--line);
+}
+
+/* ============================================================
+   page-level atmosphere (behind everything, Z-negative)
+   ============================================================ */
+
+.atmos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atmos__wash {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(58% 42% at 18% 8%, rgba(75, 28, 36, 0.42), transparent 68%),
+    radial-gradient(46% 38% at 88% 74%, rgba(71, 44, 26, 0.34), transparent 70%),
+    radial-gradient(70% 60% at 50% 110%, rgba(32, 22, 18, 0.5), transparent 72%);
+  transform: translate3d(
+    calc(var(--px, 0) * -18px),
+    calc(var(--py, 0) * -12px),
+    0
+  );
+}
+
+/* fine film grain, keeps large flat darks from banding */
+.atmos__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+}
+
+.atmos__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 92% at 50% 42%, transparent 42%, rgba(5, 3, 3, 0.72) 100%);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 200;
+  padding: 0.8em 1.4em;
+  font-family: var(--sans);
+  font-size: var(--t-micro);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: var(--espresso);
+  border: 1px solid var(--line-strong);
+  translate: -50% -140%;
+  transition: translate var(--dur-1) var(--ease);
+}
+
+.skip:focus-visible {
+  translate: -50% 0.6rem;
+}
+
+/* ============================================================
+   reduced motion — strip every autonomous movement
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .drift,
+  .float,
+  .spin,
+  .breathe,
+  .mote {
+    translate: none !important;
+    transform: none !important;
+  }
+}
